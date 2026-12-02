@@ -12,7 +12,10 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 from datetime import timedelta
+from dotenv import load_dotenv
+import os
 
+load_dotenv() #CHARGER LES VARIABLES D ENVIRONNEMENT : LES RENDRE DISPONIBLES
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -39,14 +42,14 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'utilisateurs',
-    'paiments',
+    'paiements',
     'boutiques',
     'produits',
     'paniers',
     'abonnements',
     'commandes',
     #drf
-    'rest-framework',
+    'rest_framework',
     
 ]
 
@@ -86,7 +89,12 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.getenv("DB_NAME"), #OS.GETENV RECUPERER(LIRE) LES DONNEES DES VR D ENVIRONNEMENTS
+        'USER': os.getenv("DB_USER"),
+        'PASSWORD': os.getenv("DB_PASSWORD"),
+        'HOST': os.getenv("DB_HOST"),
+        'PORT': os.getenv("DB_PORT"),
+
     }
 }
 
